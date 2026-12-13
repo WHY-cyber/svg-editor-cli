@@ -4,6 +4,8 @@ import { Value } from './Value.js';
 export class Group extends Shape {
   #children: Shape[] = [];
   constructor(id: string) { super(id); }
+  get canUngroup(): boolean { return true; }
+  validateParts(): void { /* ordinary groups have no required children */ }
   get type(): string { return 'g'; }
   override get children(): readonly Shape[] { return [...this.#children]; }
   geometrySummary(): string { return ''; }

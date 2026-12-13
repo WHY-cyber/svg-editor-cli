@@ -89,6 +89,7 @@ export class Drawing {
   ungroup(id: string): void {
     const shape = this.find(id);
     if (!(shape instanceof Group)) throw new Error(`not a container: ${id}`);
+    if (!shape.canUngroup) throw new Error(`cannot ungroup composite shape: ${id}`);
     const parent = this.parent(shape);
     if (parent === this.#root) throw new Error(`cannot ungroup top-level container: ${id}`);
     const index = parent.remove(shape);

@@ -7,6 +7,8 @@ import { History } from './History.js';
 export class Editor {
   #drawing?: Drawing;
   #path?: string;
+  #saved = new Drawing();
+  saved(): Drawing { return this.#saved.clone(); }
   readonly #history = new History();
   constructor(private readonly files: FileStore, private readonly codec: DrawingCodec) {}
   current(): Drawing {
@@ -15,19 +17,19 @@ export class Editor {
   }
   init(width: number, height: number): readonly string[] {
     const drawing = new Drawing(width, height);
-    this.#drawing = drawing; this.#path = undefined; this.#history.barrier();
+    this.#saved = drawing.clone(); this.#drawing = drawing; this.#path = undefined; this.#history.barrier();
     return [`canvas ${width}x${height} created`];
   }
   read(path: string): readonly string[] {
     const {drawing, warnings} = this.codec.decode(this.files.read(path));
-    this.#drawing = drawing; this.#path = path; this.#history.barrier();
+    this.#saved = drawing.clone(); this.#drawing = drawing; this.#path = path; this.#history.barrier();
     return [...warnings, `read ${path} (${drawing.all().length} elements)`];
   }
   save(path?: string): readonly string[] {
     const drawing = this.current(); const destination = path ?? this.#path;
     if (!destination) throw new Error('no file path. use save <file.svg>');
     this.files.write(destination, this.codec.encode(drawing));
-    this.#path = destination; this.#history.barrier();
+    this.#saved = drawing.clone(); this.#path = destination; this.#history.barrier();
     return [`saved to ${destination} (${drawing.all().length} elements)`];
   }
   canvas(width?: number, height?: number): readonly string[] {

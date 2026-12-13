@@ -1,3 +1,5 @@
+import { Bootstrap } from '../dist/host/Bootstrap.js';
+const base = await Bootstrap.base();
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { spawnSync } from 'node:child_process';
@@ -12,7 +14,7 @@ import { Repl } from '../dist/cli/Repl.js';
 import { Readable, Writable } from 'node:stream';
 
 test('interactive REPL shows svg> prompts and continues after an error', async () => {
-  const cli = new Interpreter(new Editor(new NodeFileStore(), new SvgCodec()));
+  const cli = new Interpreter(new Editor(new NodeFileStore(), new SvgCodec(base.shapes)),base.commands);
   let output = '';
   const destination = new Writable({write(chunk, _encoding, done) { output += chunk.toString(); done(); }});
   await new Repl(cli).run(Readable.from(['init\r\nwrong\r\ncanvas\r\n']), destination, true);
@@ -24,11 +26,11 @@ for (const scenario of ['flowchart', 'session']) test(`real CLI replays the assi
   const dir = mkdtempSync(join(tmpdir(), 'svg-acceptance-'));
   try {
     mkdirSync(join(dir,'examples')); copyFileSync('examples/other.svg',join(dir,'examples/other.svg'));
-    const result = spawnSync(process.execPath, [resolve('dist/cli/Main.js')], {
+    const result = spawnSync(process.execPath, [resolve('dist/cli/Main.js'),'--base'], {
       cwd: dir, input: readFileSync(`examples/${scenario}.commands`,'utf8'), encoding:'utf8', timeout:10000
     });
     assert.equal(result.status, 0, result.stderr); assert.equal(result.stderr, '');
-    const codec = new SvgCodec();
+    const codec = new SvgCodec(base.shapes);
     if (scenario === 'flowchart') {
       assert.doesNotMatch(result.stdout, /^error:/m);
       const drawing = codec.decode(readFileSync(join(dir,'flowchart.svg'),'utf8')).drawing;
@@ -48,8 +50,8 @@ for (const scenario of ['flowchart', 'session']) test(`real CLI replays the assi
 });
 
 test('a long deterministic edit sequence restores every prior state then replays exactly', () => {
-  const codec = new SvgCodec(); const editor = new Editor(new NodeFileStore(), codec);
-  const cli = new Interpreter(editor); const run = line => cli.execute(line).join('\n');
+  const codec = new SvgCodec(base.shapes); const editor = new Editor(new NodeFileStore(), codec);
+  const cli = new Interpreter(editor,base.commands); const run = line => cli.execute(line).join('\n');
   run('init'); run('create g scene');
   for (let i=0;i<8;i++) run(`create rect r${i} ${i} ${i*2} 10 20 in scene`);
   const states = [codec.encode(editor.current())];
@@ -64,7 +66,7 @@ test('a long deterministic edit sequence restores every prior state then replays
 });
 
 test('attribute whitelist and decimal/Unicode geometry are checked for every concrete type', () => {
-  const editor = new Editor(new NodeFileStore(), new SvgCodec()); const cli = new Interpreter(editor);
+  const editor = new Editor(new NodeFileStore(), new SvgCodec(base.shapes)); const cli = new Interpreter(editor,base.commands);
   const run = line => cli.execute(line).join('\n'); run('init');
   const cases = [
     ['rect','矩形','1.5 -2 3 4', ['x','y','width','height']],

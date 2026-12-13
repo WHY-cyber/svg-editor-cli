@@ -1,3 +1,5 @@
+import { Bootstrap } from '../dist/host/Bootstrap.js';
+const base = await Bootstrap.base();
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Editor } from '../dist/application/Editor.js';
@@ -7,7 +9,7 @@ import { Tokenizer } from '../dist/cli/Tokenizer.js';
 const setup = () => {
   const files = { read() { throw new Error('cannot read file: missing.svg'); }, write() {} };
   const codec = { encode: () => '<svg/>', decode() { throw new Error('invalid SVG'); } };
-  const editor = new Editor(files, codec); const cli = new Interpreter(editor);
+  const editor = new Editor(files, codec); const cli = new Interpreter(editor,base.commands);
   const run = line => cli.execute(line).join('\n');
   return {editor, run, files};
 };

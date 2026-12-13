@@ -4,7 +4,7 @@ import { Arguments } from '../Arguments.js';
 import { ShapeFactory } from '../../domain/ShapeFactory.js';
 
 export class CreateCommand extends EditCommand {
-  constructor(private readonly args: Arguments) { super(); }
+  constructor(private readonly args: Arguments, private readonly factory: ShapeFactory) { super(); }
   protected apply(drawing: Drawing): string {
     this.args.count(2, 99, 'create <type> <id> [params...] [in <containerId>]');
     const values = [...this.args.values]; let parent: string | undefined;
@@ -13,9 +13,9 @@ export class CreateCommand extends EditCommand {
     if (!type || !id) throw new Error('usage: create <type> <id> [params...] [in <containerId>]');
     drawing.assertAvailable(id);
     if (parent !== undefined) drawing.container(parent);
-    const shape = new ShapeFactory().create(type, id, parameters);
+    const shape = this.factory.create(type, id, parameters);
     drawing.add(shape, parent);
-    return `${shape.label} created${parent ? ` in g#${parent}` : ''}`;
+    return `${shape.creationSummary}${parent ? ` in g#${parent}` : ''}`;
   }
 }
 

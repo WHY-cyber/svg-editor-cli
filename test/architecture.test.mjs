@@ -17,11 +17,15 @@ test('all production imports obey the documented layer directions', () => {
     const layer = path.split('/')[0]; const source = readFileSync(join('src',path),'utf8');
     for (const [,target] of source.matchAll(/from\s+['"]([^'"]+)['"]/g)) {
       const allowed = {domain:['domain'],application:['application','domain'],
-        infrastructure:['infrastructure','application','domain'],cli:['cli','application']}[layer];
+        infrastructure:['infrastructure','application','domain'],cli:['cli','application'],host:['host','cli','domain','infrastructure','application','plugins'],plugins:['plugins','domain','application']}[layer];
       if (target.startsWith('.')) {
         const destination = relative(resolve('src'),resolve('src',dirname(path),target)).split('/')[0];
-        assert.ok(allowed.includes(destination) || path === 'cli/Main.ts' && destination === 'infrastructure', `${path} -> ${target}`);
-      } else assert.ok(['infrastructure','cli'].includes(layer), `${path} imports external ${target}`);
+        if (layer==='plugins' && !path.startsWith('plugins/builtins/')) {
+          const actual = relative(resolve('src'),resolve('src',dirname(path),target));
+          assert.ok(actual.startsWith('plugins/'+path.split('/')[1]+'/') || actual==='application/Public.js',actual);
+        }
+        assert.ok(allowed.includes(destination) || path === 'cli/Main.ts' && destination === 'host', `${path} -> ${target}`);
+      } else assert.ok(['infrastructure','cli','host','plugins'].includes(layer), `${path} imports external ${target}`);
     }
     assert.doesNotMatch(source, /\bswitch\s*\(/, `${path}: use polymorphism, not switch dispatch`);
   }

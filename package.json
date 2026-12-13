@@ -8,12 +8,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node tools/manifests.mjs",
     "cli": "npm run build --silent && node dist/cli/Main.js",
-    "test": "npm run build && node --test test/*.test.mjs",
+    "test": "npm run build && node --test test/*.test.mjs && npm run test:svg",
     "check": "npm test",
     "build:svg": "tsc -p vscode-svg/tsconfig.json",
-    "test:svg": "npm run build:svg && node --test vscode-svg/outline.test.mjs"
+    "test:svg": "npm run build:svg && node --test vscode-svg/outline.test.mjs",
+    "metrics": "node tools/metrics.mjs"
   },
   "dependencies": {
     "@xmldom/xmldom": "0.9.12"

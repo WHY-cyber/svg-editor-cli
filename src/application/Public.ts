@@ -1,0 +1,11 @@
+export type * from './Extensions.js';
+export type { Command } from './Command.js';
+export type { Editor } from './Editor.js';
+export type { ShapeProvider } from '../domain/ShapeProvider.js';
+export { Arguments } from './Arguments.js';
+export { Shape } from '../domain/Shape.js';
+export { Group } from '../domain/Group.js';
+export { Rect } from '../domain/Rect.js';
+export { Text } from '../domain/Text.js';
+export { Value } from '../domain/Value.js';
+export type { Drawing } from '../domain/Drawing.js';

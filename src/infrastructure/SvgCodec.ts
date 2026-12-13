@@ -10,7 +10,7 @@ import { ImportTransform } from './ImportTransform.js';
 
 export class SvgCodec implements DrawingCodec {
   private readonly namespace = 'http://www.w3.org/2000/svg';
-  private readonly factory = new ShapeFactory();
+  constructor(private readonly factory: ShapeFactory) {}
 
   decode(source: string): { drawing: Drawing; warnings: readonly string[] } {
     Value.text(source);
@@ -87,6 +87,7 @@ export class SvgCodec implements DrawingCodec {
     if (shape instanceof Group) {
       this.assertWhitespace(element);
       for (const child of children) shape.insert(this.readElement(child, reserved, warnings, transform, effective, depth + 1));
+      shape.validateParts();
     } else {
       if (children.length) throw new Error(`nested elements are not supported in <${type}>`);
       if (shape.textContent === undefined) this.assertWhitespace(element);
@@ -110,7 +111,7 @@ export class SvgCodec implements DrawingCodec {
   }
 
   private writeElement(xml: Document, shape: Shape): Element {
-    const element = xml.createElementNS(this.namespace, shape.type);
+    const element = xml.createElementNS(this.namespace, shape.svgTag);
     for (const [key, value] of shape.attributes) element.setAttribute(key, value);
     if (shape.textContent !== undefined) element.appendChild(xml.createTextNode(shape.textContent));
     for (const child of shape.children) element.appendChild(this.writeElement(xml, child));

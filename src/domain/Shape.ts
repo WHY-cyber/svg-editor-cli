@@ -7,6 +7,8 @@ export abstract class Shape {
 
   protected constructor(id: string) { this.#id = Value.id(id); }
   get id(): string { return this.#id; }
+  get svgTag(): string { return this.type; }
+  get creationSummary(): string { return this.label + ' created'; }
   get label(): string { return `${this.type}#${this.id}`; }
   get children(): readonly Shape[] { return []; }
   get textContent(): string | undefined { return undefined; }

@@ -1,3 +1,5 @@
+import { Bootstrap } from '../dist/host/Bootstrap.js';
+const base = await Bootstrap.base();
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -8,7 +10,7 @@ import { NodeFileStore } from '../dist/infrastructure/NodeFileStore.js';
 import { Editor } from '../dist/application/Editor.js';
 import { Interpreter } from '../dist/cli/Interpreter.js';
 
-const codec = new SvgCodec();
+const codec = new SvgCodec(base.shapes);
 const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">${body}</svg>`;
 
 test('auto ids reserve later explicit ids and warnings follow document order', () => {
@@ -66,7 +68,7 @@ test('real file save/read, default path, I/O barriers and failed I/O are atomic'
   const dir = mkdtempSync(join(tmpdir(), 'svg-editor-'));
   try {
     const file = join(dir,'drawing with spaces.svg'); const files = new NodeFileStore();
-    const cli = new Interpreter(new Editor(files, codec)); const run = s => cli.execute(s).join('\n');
+    const cli = new Interpreter(new Editor(files, codec),base.commands); const run = s => cli.execute(s).join('\n');
     run('init 400 300'); run('create text t 1 2 "A & B"');
     assert.match(run(`save "${file}"`), /^saved to/);
     assert.equal(run('undo'), 'error: undo not allowed after io command');

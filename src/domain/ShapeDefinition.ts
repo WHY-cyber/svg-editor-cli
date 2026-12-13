@@ -2,7 +2,7 @@ import { Shape } from './Shape.js';
 
 /** Creation schema belongs to the factory, not a second shape-name dispatcher. */
 export class ShapeDefinition {
-  constructor(private readonly constructorType: new (id: string) => Shape,
+  constructor(readonly usage: string, private readonly constructorType: new (id: string) => Shape,
     private readonly parameters: readonly string[], private readonly optionalStyle?: string) {}
 
   create(id: string, args: readonly string[]): Shape {

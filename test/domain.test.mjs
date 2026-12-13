@@ -1,9 +1,10 @@
+import { Bootstrap } from '../dist/host/Bootstrap.js';
+const base = await Bootstrap.base();
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Drawing } from '../dist/domain/Drawing.js';
-import { ShapeFactory } from '../dist/domain/ShapeFactory.js';
 
-const factory = new ShapeFactory();
+const factory = base.shapes;
 test('six concrete shapes implement polymorphic movement, scaling and deep cloning', () => {
   const drawing = new Drawing();
   drawing.add(factory.create('g', 'scene', []));

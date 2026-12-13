@@ -1,14 +1,10 @@
-import { Editor } from '../application/Editor.js';
-import { NodeFileStore } from '../infrastructure/NodeFileStore.js';
-import { SvgCodec } from '../infrastructure/SvgCodec.js';
-import { Interpreter } from './Interpreter.js';
+import { Bootstrap } from '../host/Bootstrap.js';
 import { Repl } from './Repl.js';
 
-/** Composition root: the only CLI class that imports infrastructure. */
 export class Main {
   async run(): Promise<void> {
-    const editor = new Editor(new NodeFileStore(), new SvgCodec());
-    await new Repl(new Interpreter(editor)).run(process.stdin, process.stdout, Boolean(process.stdin.isTTY));
+    const cli = Bootstrap.interpreter(await Bootstrap.compose(process.argv.slice(2)));
+    await new Repl(cli).run(process.stdin,process.stdout,Boolean(process.stdin.isTTY));
   }
 }
 await new Main().run();
