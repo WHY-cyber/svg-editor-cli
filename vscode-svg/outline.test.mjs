@@ -18,3 +18,17 @@ test('incomplete and invalid XML yield no symbols; next valid edit recovers', ()
   for(const bad of ['<svg><g>', '<svg><g></svg>', '<svg', '', '<html/>']) assert.deepEqual(parser.parse(bad),[]);
   assert.equal(parser.parse(source).length,1);
 });
+
+test('source ranges include attributes and closing tags across BOM, CRLF, CDATA and comments',()=>{
+  const text='<text id="标题" data-note="a > b">✨<![CDATA[</text>]]></text>';
+  const group="<g><!-- <rect/> -->"+text+"<rect width='5' /></g>";
+  const src='\uFEFF<?xml version="1.0"?>\r\n<svg>'+group+'</svg>\r\n';
+  const [root]=parser.parse(src);
+  const [g]=root.children;
+  const slice=e=>src.slice(e.start,e.end);
+  assert.equal(slice(root),'<svg>'+group+'</svg>');
+  assert.equal(slice(g),group);
+  assert.equal(slice(g.children[0]),text);
+  assert.equal(slice(g.children[1]),"<rect width='5' />");
+  assert.equal(g.children[0].name,'text#标题');
+});

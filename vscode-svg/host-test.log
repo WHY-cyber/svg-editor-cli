@@ -3,3 +3,6 @@
 2026-12-13 13:48:02.906 [info] Native outline selection line: 3 3
 2026-12-13 13:58:42.912 [info] PASS Explorer file, directory, text; native Outline > rect#start at line 3; no-id text
 2026-12-13 13:58:42.940 [info] PASS incomplete XML -> [] -> edited g#edit
+2026-12-13 16:50:37.631 [info] PASS Explorer file, directory, text; native Outline > rect#start at line 3; no-id text
+2026-12-13 16:50:37.813 [info] PASS native Outline: incomplete XML -> no symbols -> edited g#edit, full ranges, file unchanged
+2026-12-13 16:50:38.260 [info] PASS native Outline restored at line 3, file unchanged

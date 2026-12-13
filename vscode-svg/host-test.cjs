@@ -9,8 +9,11 @@ exports.run = async () => {
   for (const path of ['notes.txt','folder.svg']) assert.equal(await badges.provideFileDecoration(uri(path)),undefined);
   const doc = await vscode.workspace.openTextDocument(uri('example.svg'));
   const editor = await vscode.window.showTextDocument(doc);
-  const [svg] = await vscode.commands.executeCommand('vscode.executeDocumentSymbolProvider', doc.uri);
+  const native = () => vscode.commands.executeCommand('vscode.executeDocumentSymbolProvider', doc.uri);
+  const [svg] = await native();
+  const onDisk = await vscode.workspace.fs.readFile(doc.uri);
   const rect = svg.children[0].children[0];
+  assert.match(doc.getText(rect.range),/^<rect\b[^>]*\/>$/);
   assert.equal(rect.name,'rect#start');
   assert.equal(rect.selectionRange.start.line,2);
   assert.equal(doc.getText(rect.selectionRange),'rect');
@@ -21,11 +24,20 @@ exports.run = async () => {
   try {
     await change('<svg><g>');
     assert.deepEqual(symbols.provideDocumentSymbols(doc),[]);
+    assert.deepEqual((await native()) ?? [],[]); // Native command may return undefined for no symbols.
     await change('<svg><g id="edit"/></svg>');
     assert.equal(symbols.provideDocumentSymbols(doc)[0].children[0].name,'g#edit');
-    console.log('PASS incomplete XML -> [] -> edited g#edit');
+    const [updated] = await native();
+    assert.equal(updated.children[0].name,'g#edit');
+    assert.equal(doc.getText(updated.range),doc.getText());
+    assert.deepEqual(await vscode.workspace.fs.readFile(doc.uri),onDisk);
+    console.log('PASS native Outline: incomplete XML -> no symbols -> edited g#edit, full ranges, file unchanged');
   } finally {
     await change(before);
     await vscode.commands.executeCommand('workbench.action.files.revert');
   }
+  const [restored] = await native();
+  assert.equal(restored.children[0].children[0].name,'rect#start');
+  assert.deepEqual(await vscode.workspace.fs.readFile(doc.uri),onDisk);
+  console.log('PASS native Outline restored at line 3, file unchanged');
 };
