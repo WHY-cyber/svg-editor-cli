@@ -2,7 +2,7 @@
   "name": "svg-editor-cli",
   "version": "0.1.0",
   "private": true,
-  "description": "Lab1 Phase 1: object-oriented SVG command-line editor",
+  "description": "SVG CLI plugin lab with VS Code Outline and offline DSH checks",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -17,7 +17,9 @@
     "metrics": "node tools/metrics.mjs",
     "build:dsh": "tsc -p dsh-lab-check/tsconfig.json",
     "demo:dsh": "npm run build:dsh && node dsh-lab-check/demo.mjs",
-    "test:dsh": "npm run build:dsh && node --test dsh-lab-check/check.test.mjs"
+    "test:dsh": "npm run build:dsh && node --test dsh-lab-check/check.test.mjs",
+    "audit:history": "node tools/audit.mjs",
+    "demo": "node tools/demo.mjs"
   },
   "dependencies": {
     "@xmldom/xmldom": "0.9.12"

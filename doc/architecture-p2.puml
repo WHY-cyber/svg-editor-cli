@@ -1,0 +1,65 @@
+@startuml
+title SVG CLI   Phase 2   source dependencies
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam packageStyle rectangle
+top to bottom direction
+package "Composition" #EAF4FC {
+  [Main / Bootstrap] as boot
+  [Catalog] as a
+  [PluginLoader] as load
+  [Registry] as reg
+}
+package "Plugins" #EDF6EF {
+  [Builtins] as base
+  [Box / Stats / Dir] as optional
+  [BoxLabel / ModifiedStar] as tags
+  interface Directory
+  [NodeDirectory] as fs
+}
+package "Core" #FFF8E8 {
+  [Public API] as pub
+  [CommandRegistry / Interpreter] as cli
+  [ShapeFactory] as factory
+  [AttributeDispatcher] as handlers
+  [TreeRenderer] as tree
+  [Editor / History / Drawing] as editor
+  interface Command
+  interface ShapeProvider
+  interface AttributeHandler
+  interface TreeDecorator
+  interface DrawingCodec
+  interface FileStore
+}
+package "Adapters" {
+  [SvgCodec] as xml
+  [NodeFileStore] as disk
+}
+boot --> a : A
+boot --> load : B config or A catalog
+boot --> base : default
+boot --> cli
+boot --> editor
+boot --> xml
+boot --> disk
+load --> reg : stage and verify
+reg --> pub
+base --> pub
+optional --> pub
+optional --> Directory
+fs ..|> Directory
+tags --> pub
+pub --> Command
+pub --> ShapeProvider
+pub --> AttributeHandler
+pub --> TreeDecorator
+cli --> Command
+factory --> ShapeProvider
+handlers --> AttributeHandler
+tree --> TreeDecorator
+editor --> DrawingCodec
+editor --> FileStore
+xml ..|> DrawingCodec
+disk ..|> FileStore
+xml --> factory
+@enduml
