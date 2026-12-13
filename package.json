@@ -10,11 +10,14 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && node tools/manifests.mjs",
     "cli": "npm run build --silent && node dist/cli/Main.js",
-    "test": "npm run build && node --test test/*.test.mjs && npm run test:svg",
+    "test": "npm run build && node --test test/*.test.mjs && npm run test:svg && npm run test:dsh",
     "check": "npm test",
     "build:svg": "tsc -p vscode-svg/tsconfig.json",
     "test:svg": "npm run build:svg && node --test vscode-svg/outline.test.mjs",
-    "metrics": "node tools/metrics.mjs"
+    "metrics": "node tools/metrics.mjs",
+    "build:dsh": "tsc -p dsh-lab-check/tsconfig.json",
+    "demo:dsh": "npm run build:dsh && node dsh-lab-check/demo.mjs",
+    "test:dsh": "npm run build:dsh && node --test dsh-lab-check/check.test.mjs"
   },
   "dependencies": {
     "@xmldom/xmldom": "0.9.12"

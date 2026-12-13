@@ -1,0 +1,7 @@
+# Isolated offline demonstration. The model loop is not needed.
+- id: headless-runner
+  disabled: true
+- insert:
+    - id: lab-example-call
+      name: ./demo.cjs
+      inject: [tools]

@@ -1,0 +1,4 @@
+- insert:
+    - id: svg-lab-check
+      name: ./dist/index.js
+      inject: [tools]
