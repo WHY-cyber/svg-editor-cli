@@ -20,6 +20,15 @@ for(const [id,assembly] of trials) {
   console.log(id+'  '+assembly+'  PASS');
 }
 assert.equal(git('diff','f193065','c2b78b5','--','src/plugins/box'),'');
+for (const [id, additions] of [['ea81dd8',['stats','dir']],['ade79ec',['box-label','star']]]) {
+  const paths=['src/domain','src/application','src/cli','src/infrastructure','src/plugins','src/host'];
+  for(const ref of [id+'^',id])for(const path of paths)git('cat-file','-e',ref+':'+path);
+  const changes=git('diff','--name-only',id+'^',id,'--',...paths).split('\n');
+  for(const name of additions)assert.ok(changes.includes('src/plugins/'+name+'/index.ts'));
+  assert.ok(changes.every(path=>path==='src/host/Catalog.ts' ||
+    additions.some(name=>path.startsWith('src/plugins/'+name+'/'))));
+  console.log(id+'  '+additions.join(' + ')+'  core and existing plugins unchanged  PASS');
+}
 const root=mkdtempSync(join(tmpdir(),'svg-history-'));
 try {
   const fixture=join(root,'run');
@@ -42,10 +51,25 @@ try {
     assert.deepEqual(final(name),readFileSync('doc/transcript/'+name+'.expected'));
     console.log('final '+name+'  PASS');
   }
+  // Replay the unmodified relative path used in the course handout as well.
+  copyFileSync('examples/other.svg',join(fixture,'other.svg'));
+  const literal=readFileSync('doc/transcript/cli-1.txt','utf8').replace('read examples/other.svg','read other.svg');
+  const code=resolve('dist/cli/Main.js');
+  const runBase=(entry,...args)=>execFileSync(process.execPath,[entry,...args],{cwd:fixture,input:literal});
+  const baseline=runBase(join(root,'final/dist/cli/Main.js'));
+  const empty=join(root,'empty.json');
+  writeFileSync(empty,'{"plugins":[]}');
+  assert.match(baseline.toString(),/read other.svg \(7 elements\)/);
+  assert.deepEqual(runBase(code,'--base'),baseline);
+  assert.deepEqual(runBase(code,'--config',empty),baseline);
+  console.log('final literal read other.svg vs current A/B  PASS');
   const a=build('f193065')('box');
+  const svg=readFileSync(join(fixture,'flowchart-box.svg'));
+  rmSync(join(fixture,'flowchart-box.svg'));
   const b=build('c2b78b5')('box','--config',join(root,'c2b78b5/plugins.config.json'));
   assert.deepEqual(a,b);
+  assert.deepEqual(readFileSync(join(fixture,'flowchart-box.svg')),svg);
   assert.doesNotMatch(a.toString(),/^error:/m);
   assert.match(a.toString(),/saved to flowchart-box.svg \(8 elements\)/);
-  console.log('box A/B  PASS  '+a.length+' bytes');
+  console.log('box A/B  PASS  stdout '+a.length+' bytes, SVG '+svg.length+' bytes');
 }finally{rmSync(root,{recursive:true,force:true});}

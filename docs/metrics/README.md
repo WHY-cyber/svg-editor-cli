@@ -5,17 +5,17 @@
 | 范围 | 文件数 前→后 | 行数 前→后 | 圈复杂度 前→后 | 增量 |
 |---|---:|---:|---:|---:|
 | 内核 | 46 → 31 | 1107 → 926 | 381 → 350 | -31 |
-| 装配处 | 1 → 5 | 14 → 188 | 1 → 91 | +90 |
+| 装配处 | 1 → 5 | 14 → 194 | 1 → 94 | +93 |
 | 插件 | 0 → 34 | 0 → 425 | 0 → 145 | +145 |
-| VS Code | 0 → 4 | 0 → 75 | 0 → 20 | +20 |
-| DSH | 0 → 3 | 0 → 67 | 0 → 28 | +28 |
-| CLI 合计 | 47 → 70 | 1121 → 1539 | 382 → 586 | +204 |
+| VS Code | 0 → 4 | 0 → 81 | 0 → 24 | +24 |
+| DSH | 0 → 3 | 0 → 70 | 0 → 34 | +34 |
+| CLI 合计 | 47 → 70 | 1121 → 1545 | 382 → 589 | +207 |
 
 ## 重构后
 
 | 文件 | 范围 | 职责 | 行数 | 圈复杂度 |
 |---|---|---|---:|---:|
-| `dsh-lab-check/src/LabCheck.ts` | DSH | 检查交付文件与链接 | 41 | 23 |
+| `dsh-lab-check/src/LabCheck.ts` | DSH | 检查交付文件与链接 | 44 | 29 |
 | `dsh-lab-check/src/LabTool.ts` | DSH | 在 DSH 注册只读自检工具 | 18 | 4 |
 | `dsh-lab-check/src/index.ts` | DSH | 接入 DSH 工具注册服务 | 8 | 1 |
 | `src/application/Arguments.ts` | 内核 | 校验参数个数与类型 | 16 | 8 |
@@ -49,8 +49,8 @@
 | `src/domain/Value.ts` | 内核 | 数值、文本和 ID 校验 | 37 | 13 |
 | `src/host/Bootstrap.ts` | 装配处 | 绑定服务、内置与可选插件 | 30 | 7 |
 | `src/host/Catalog.ts` | 装配处 | 代码方式的插件清单 | 14 | 5 |
-| `src/host/PluginLoader.ts` | 装配处 | 解析配置、模块与错误隔离 | 69 | 37 |
-| `src/host/Registry.ts` | 装配处 | 暂存、校验和提交注册 | 65 | 41 |
+| `src/host/PluginLoader.ts` | 装配处 | 解析配置、模块与错误隔离 | 74 | 39 |
+| `src/host/Registry.ts` | 装配处 | 暂存、校验和提交注册 | 66 | 42 |
 | `src/infrastructure/ImportTransform.ts` | 内核 | 导入坐标归一化 | 34 | 16 |
 | `src/infrastructure/NodeFileStore.ts` | 内核 | 磁盘读写适配 | 22 | 6 |
 | `src/infrastructure/SvgCodec.ts` | 内核 | XML 解析与序列化 | 120 | 55 |
@@ -88,7 +88,7 @@
 | `src/plugins/star/index.ts` | 插件 | 注册 star 扩展 | 6 | 1 |
 | `src/plugins/stats/Stats.ts` | 插件 | 按 DFS 首次出现顺序统计 | 16 | 5 |
 | `src/plugins/stats/index.ts` | 插件 | 注册 stats 扩展 | 11 | 2 |
-| `vscode-svg/src/Outline.ts` | VS Code | 从 XML 提取符号和位置 | 35 | 11 |
+| `vscode-svg/src/Outline.ts` | VS Code | 从 XML 提取符号和位置 | 41 | 15 |
 | `vscode-svg/src/SvgBadges.ts` | VS Code | 文件标记 | 11 | 4 |
 | `vscode-svg/src/SvgSymbols.ts` | VS Code | 适配文档符号 | 18 | 4 |
 | `vscode-svg/src/extension.ts` | VS Code | 注册 VS Code 功能 | 11 | 1 |

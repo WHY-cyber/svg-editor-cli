@@ -1,5 +1,8 @@
 f193065  src/host/Catalog.ts  PASS
 c2b78b5  plugins.config.json  PASS
+ea81dd8  stats + dir  core and existing plugins unchanged  PASS
+ade79ec  box-label + star  core and existing plugins unchanged  PASS
 final cli-1  PASS
 final flowchart  PASS
-box A/B  PASS  797 bytes
+final literal read other.svg vs current A/B  PASS
+box A/B  PASS  stdout 797 bytes, SVG 541 bytes

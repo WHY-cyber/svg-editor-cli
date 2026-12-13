@@ -18,7 +18,7 @@
 
 **调用过程**　VS Code 在启动完成或打开对应语言后调用 [activate](../vscode-svg/src/extension.ts)。扩展注册文件装饰和文档符号提供器，宿主拥有资源管理器、文档、跳转和渲染周期。查询时由宿主回调插件，注册句柄交给 subscriptions 释放。大纲读取当前未保存的文本，重新计算位置。XML 暂不完整时返回空，下一次编辑重新解析。
 
-**模式辨析**　FileDecorationProvider 追加视觉信息，效果类似装饰器。经典 Decorator 持有同一接口的被包装对象并转发操作，VS Code 这里由宿主聚合多个提供器，插件没有代理文件系统。对象适配器的对应关系更直接。VS Code 期待 DocumentSymbolProvider，SvgSymbols 充当适配器，Outline 提供源位置与层级数据。转换后的范围保留标签位置与子节点，选区只覆盖标签名。
+**模式辨析**　FileDecorationProvider 追加视觉信息，效果类似装饰器。经典 Decorator 持有同一接口的被包装对象并转发操作，VS Code 这里由宿主聚合多个提供器，插件没有代理文件系统。对象适配器的对应关系更直接。VS Code 期待 DocumentSymbolProvider，SvgSymbols 充当适配器，Outline 提供源位置与层级数据。转换后的范围包含整个元素，点击时选区只覆盖标签名。DOM 识别层级和 ID，位置从原文中按顺序取得，避免换行归一化影响偏移。单测也覆盖文件头 BOM、注释、CDATA 和属性值中的大于号。
 
 **复用取舍**　Phase 1 的 SvgCodec 会校验支持的几何属性、自动补 ID、展开变换。大纲如果整套复用，就可能显示源码中没有的 ID，也会丢失原始行列。保留 xmldom 和先序遍历的思路，独立实现源位置适配。单测覆盖 CRLF、无 ID、嵌套、编辑和残缺 XML。宿主测试实际调用原生符号服务。范围仅限本地 SVG 文本，不承担完整规范校验或绘图预览。
 
@@ -34,26 +34,11 @@
 
 ### 当前结构
 
-[新版 PlantUML 源码](architecture-p2.puml) 与下面的简图都以箭头表示源码依赖。调用发生在运行时，实例由最外层装配。
+[![插件接入后的模块依赖图](architecture-p2.svg)](architecture-p2.svg)
 
-```mermaid
-flowchart TB
-  A[Catalog 静态清单] --> L[PluginLoader]
-  B[JSON 模块配置] --> L
-  H[Bootstrap] --> L
-  H --> R[Registry 暂存与提交]
-  L --> R
-  H --> X[SvgCodec 与 NodeFileStore]
-  R --> P[四个扩展点与公开模型]
-  X --> F[ShapeFactory 与文件端口]
-  F --> P
-  C[解释器与命令注册表] --> P
-  E[属性分派与树渲染] --> P
-  D[内置命令及六类图形注册] --> P
-  O[box / stats / dir / 两个标签] --> P
-  O --> I[Directory]
-  N[NodeDirectory] -.实现.-> I
-```
+[新版 PlantUML 源码](architecture-p2.puml) · [查看大图](architecture-p2.svg)
+
+从图上方的 Bootstrap 往下看，代码方式通过 Catalog 选择插件，配置方式把模块名交给 PluginLoader。两条路径都会调用 Registry。注册完成后，命令查找、图形工厂、属性分派和树渲染只需使用对应的接口。虚线表示适配器实现接口。比如换成内存目录时，替换 NodeDirectory 就能保留 Dir 中的排序与输出规则。
 
 | 模块 | 负责什么 | 边界 |
 |---|---|---|
@@ -81,7 +66,7 @@ flowchart TB
 
 **A　代码**　[Catalog.ts](../src/host/Catalog.ts) 引入清单并用受类型检查的 import 工厂提供默认导出。默认运行 `node dist/cli/Main.js`。新增一个包只需改这一处清单并构建。优点是导入错误可提前暴露，代价是改动后要重新编译。
 
-**B　配置**　执行 `node dist/cli/Main.js --config plugins.config.json`。[配置](../plugins.config.json) 按数组顺序提供模块 specifier。相对路径以配置文件目录为基准，包名按该位置的 Node createRequire.resolve 查找。模块使用动态 import 加载，取最近的 package.json 作为声明。编译时拷贝各插件清单到对应的 dist 目录。只有可选插件走配置，内置能力始终先装入。
+**B　配置**　执行 `node dist/cli/Main.js --config plugins.config.json`。[配置](../plugins.config.json) 按数组顺序提供模块 specifier。相对路径以配置文件目录为基准，支持带 main 的目录。包名通过 import-meta-resolve 以配置文件 URL 为解析起点，按 ESM 的 import 条件选择入口。模块使用动态 import 加载，取最近的 package.json 作为声明。编译时拷贝各插件清单到对应的 dist 目录。只有可选插件走配置，内置能力始终先装入。
 
 ```json
 {
@@ -119,11 +104,11 @@ flowchart TB
 
 ### ADR-04 清单验证与加载故障
 
-每个插件一个暂存区。activate 结束后关闭注册句柄，按类别和名称集合精确比较 contributes 及实际注册，缺省类别为空。同类同名拒绝，跨类同名允许。全部验证成功才提交四张表。不存在的顶层模块、无默认导出、清单不符、激活抛错分别有明确提示。模块自身依赖缺失归加载失败。配置整体先检查结构，错误时不会留下半批已激活的插件。已装入的成功包保留，单包失败后继续。
+每个插件一个暂存区。activate 结束后关闭注册句柄，按类别和名称集合精确比较 contributes 及实际注册，缺省类别为空。显式 null、非数组、未知类别和重复声明均视为清单错误。同类同名拒绝，跨类同名允许。全部验证成功才提交四张表。不存在的顶层模块、无默认导出、清单不符、激活抛错分别有明确提示。模块自身依赖缺失归加载失败。配置整体先检查结构，错误时不会留下半批已激活的插件。已装入的成功包保留，单包失败后继续。
 
 ## 四　效果与局限
 
-[按 Git 自动统计的文件清单与职责](../docs/metrics/README.md) 显示，内核圈复杂度合计从 381 降到 350，CLI 全部生产代码从 382 增至 586。解释这一结果需要同时看两个事实。19 个具体命令从内核移到内置包，统计边界随之变化。新增的配置验证、失败隔离和插件包含额外分支。CLI 物理行数由 1121 增至 1539。收益可用独立接入提交和兼容性回放核验，不能用总行数下降来证明。大型文档仍受深拷贝、树查找和保存点比较开销限制。
+[按 Git 自动统计的文件清单与职责](../docs/metrics/README.md) 显示，内核圈复杂度合计从 381 降到 350，CLI 全部生产代码从 382 增至 589。解释这一结果需要同时看两个事实。19 个具体命令从内核移到内置包，统计边界随之变化。新增的配置验证、失败隔离和插件包含额外分支。CLI 物理行数由 1121 增至 1545。收益可用独立接入提交和兼容性回放核验，不能用总行数下降来证明。大型文档仍受深拷贝、树查找和保存点比较开销限制。
 
 ## 五　其他交付
 

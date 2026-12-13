@@ -23,6 +23,8 @@ npm test
 node dist/cli/Main.js
 ```
 
+如果本地已有旧版 p2，请优先在新目录克隆，普通 git pull 可能保留本地旧标签。
+
 进入 `svg>` 后逐行输入，Ctrl+D 退出。
 
 ```text

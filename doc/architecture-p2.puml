@@ -2,6 +2,7 @@
 title SVG CLI   Phase 2   source dependencies
 skinparam componentStyle rectangle
 skinparam shadowing false
+skinparam backgroundColor #FAFBFC
 skinparam packageStyle rectangle
 top to bottom direction
 package "Composition" #EAF4FC {
@@ -18,7 +19,7 @@ package "Plugins" #EDF6EF {
   [NodeDirectory] as fs
 }
 package "Core" #FFF8E8 {
-  [Public API] as pub
+  [Public API / contracts] as pub
   [CommandRegistry / Interpreter] as cli
   [ShapeFactory] as factory
   [AttributeDispatcher] as handlers
@@ -31,19 +32,23 @@ package "Core" #FFF8E8 {
   interface DrawingCodec
   interface FileStore
 }
-package "Adapters" {
+package "Adapters" #F6F1FE {
   [SvgCodec] as xml
   [NodeFileStore] as disk
 }
 boot --> a : A
-boot --> load : B config or A catalog
+boot --> load
 boot --> base : default
 boot --> cli
 boot --> editor
 boot --> xml
 boot --> disk
-load --> reg : stage and verify
+load --> reg : verify
 reg --> pub
+reg --> factory
+reg --> cli
+a --> optional
+a --> tags
 base --> pub
 optional --> pub
 optional --> Directory

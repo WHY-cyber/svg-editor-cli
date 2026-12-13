@@ -10,9 +10,14 @@ jobs:
         node: [22, 24]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run audit:history
+      - run: node tools/metrics.mjs HEAD && git diff --exit-code -- docs/metrics/README.md
+      - run: node tools/demo.mjs all --recorded
