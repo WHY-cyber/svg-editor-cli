@@ -1,7 +1,8 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { resolve as resolveImport } from 'import-meta-resolve';
 import type { Options, Plugin } from '../application/Extensions.js';
 import type { Manifest } from './Registry.js';
 import { Registry } from './Registry.js';
@@ -31,16 +32,20 @@ export class PluginLoader {
   }
   private resolve(entry: Config, file: string): Source {
     const id = entry.module;
-    const req = createRequire(file);
+    const local = id.startsWith('.') || isAbsolute(id);
     let target: string;
-    try { target = req.resolve(id); }
-    catch {
-      const path = resolve(dirname(file),id);
-      if ((id.startsWith('.') || isAbsolute(id)) && existsSync(path))
+    try {
+      // Directory paths in the lab use package.json main. Bare names use ESM import conditions.
+      target = local ? createRequire(file).resolve(id)
+        : fileURLToPath(resolveImport(id,pathToFileURL(file).href));
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if ((local && existsSync(resolve(dirname(file),id))) ||
+          (code !== 'ERR_MODULE_NOT_FOUND' && code !== 'MODULE_NOT_FOUND'))
         throw Error(`plugin failed to activate: ${id} (invalid package entry)`);
       throw Error('plugin not found: '+id);
     }
-    if (!isAbsolute(target) || !statSync(target).isFile()) throw Error('plugin not found: '+id);
+    if (!statSync(target,{throwIfNoEntry:false})?.isFile()) throw Error('plugin not found: '+id);
     let dir = dirname(target);
     while (!existsSync(join(dir,'package.json')) && dirname(dir)!==dir) dir=dirname(dir);
     let manifest: Manifest;

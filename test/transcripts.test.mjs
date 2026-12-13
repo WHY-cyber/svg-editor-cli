@@ -12,10 +12,12 @@ for(const name of ['cli-1','flowchart','box','extra']) test(name+' byte equality
   const base=['cli-1','flowchart'].includes(name);
   const input=readFileSync('doc/transcript/'+name+'.txt');
   function run(args){
-    if(existsSync(cwd)) rmSync(cwd,{recursive:true,force:true});
-    mkdirSync(join(cwd,'examples'),{recursive:true});
-    copyFileSync('examples/other.svg',join(cwd,'examples','other.svg'));
-    writeFileSync(join(cwd,'.note'),'');
+    if(name!=='extra' && existsSync(cwd)) rmSync(cwd,{recursive:true,force:true});
+    if(!existsSync(cwd)){
+      mkdirSync(join(cwd,'examples'),{recursive:true});
+      copyFileSync('examples/other.svg',join(cwd,'examples','other.svg'));
+      writeFileSync(join(cwd,'.note'),'');
+    }
     const res=spawnSync(process.execPath,[resolve('dist/cli/Main.js'),...args],{input,cwd,timeout:10000});
     assert.equal(res.status,0,res.stderr.toString());assert.equal(res.stderr.length,0);
     const svg=['flowchart-box.svg','flowchart.svg','demo.svg'].find(f=>existsSync(join(cwd,f)));
