@@ -15,5 +15,7 @@ try {
     if (!text.includes('[DSH] lab_check') || !text.includes('交付检查')) throw Error('Missing DSH result');
     console.log(cwd===blank?'【对照样例】':'【当前仓库】');
     console.log(text.trim());
+    const expected=cwd===blank?'1/8':'8/8';
+    if (!text.split(/\r?\n/).includes('交付检查 '+expected)) throw Error('DSH 检查结果与预期不符，预期为 '+expected);
   }
 } finally { rmSync(temp,{recursive:true,force:true}); }
