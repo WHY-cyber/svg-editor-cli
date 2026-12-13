@@ -1,6 +1,4 @@
-import { Drawing } from '../../domain/Drawing.js';
-import { EditCommand } from '../EditCommand.js';
-import { Arguments } from '../Arguments.js';
+import { type Drawing, EditCommand, type Arguments } from '../../../application/Public.js';
 
 export class AddToCommand extends EditCommand {
   constructor(private readonly args: Arguments) { super(); }
@@ -10,4 +8,3 @@ export class AddToCommand extends EditCommand {
     drawing.addTo(gid, id); return `${drawing.find(id).label} moved into g#${gid}`;
   }
 }
-

@@ -20,7 +20,7 @@ test('all production imports obey the documented layer directions', () => {
         infrastructure:['infrastructure','application','domain'],cli:['cli','application'],host:['host','cli','domain','infrastructure','application','plugins'],plugins:['plugins','domain','application']}[layer];
       if (target.startsWith('.')) {
         const destination = relative(resolve('src'),resolve('src',dirname(path),target)).split('/')[0];
-        if (layer==='plugins' && !path.startsWith('plugins/builtins/')) {
+        if (layer==='plugins') {
           const actual = relative(resolve('src'),resolve('src',dirname(path),target));
           assert.ok(actual.startsWith('plugins/'+path.split('/')[1]+'/') || actual==='application/Public.js',actual);
         }

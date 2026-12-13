@@ -1,6 +1,4 @@
-import type { Command } from '../Command.js';
-import { Editor } from '../Editor.js';
-import { Arguments } from '../Arguments.js';
+import { type Command, type Editor, type Arguments } from '../../../application/Public.js';
 
 export class CanvasCommand implements Command {
   constructor(private readonly args: Arguments) {}
@@ -10,4 +8,3 @@ export class CanvasCommand implements Command {
     return this.args.values.length ? editor.canvas(this.args.number(0, 'canvas width'), this.args.number(1, 'canvas height')) : editor.canvas();
   }
 }
-

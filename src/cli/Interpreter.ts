@@ -9,7 +9,10 @@ export class Interpreter {
     try {
       const tokens = this.#tokenizer.tokenize(line);
       if (!tokens.length) return [];
-      return this.commands.create(tokens[0]!, tokens.slice(1)).execute(this.editor);
+      const result = this.commands.create(tokens[0]!, tokens.slice(1)).execute(this.editor);
+      if (!Array.isArray(result) || result.some(s => typeof s !== 'string'))
+        throw Error('invalid command output: '+tokens[0]);
+      return result;
     } catch (error) {
       // A malformed argument or XML parser message must remain one error line.
       const message = error instanceof Error ? error.message : String(error);

@@ -1,6 +1,4 @@
-import type { Command } from '../Command.js';
-import { Editor } from '../Editor.js';
-import { Arguments } from '../Arguments.js';
+import { type Command, type Editor, type Arguments } from '../../../application/Public.js';
 
 export class ReadCommand implements Command {
   constructor(private readonly args: Arguments) {}
@@ -8,4 +6,3 @@ export class ReadCommand implements Command {
     this.args.count(1, 1, 'read <file.svg>'); return editor.read(this.args.at(0));
   }
 }
-

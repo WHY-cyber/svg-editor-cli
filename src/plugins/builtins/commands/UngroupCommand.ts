@@ -1,6 +1,4 @@
-import { Drawing } from '../../domain/Drawing.js';
-import { EditCommand } from '../EditCommand.js';
-import { Arguments } from '../Arguments.js';
+import { type Drawing, EditCommand, type Arguments } from '../../../application/Public.js';
 
 export class UngroupCommand extends EditCommand {
   constructor(private readonly args: Arguments) { super(); }
@@ -9,4 +7,3 @@ export class UngroupCommand extends EditCommand {
     drawing.ungroup(id); return `g#${id} ungrouped`;
   }
 }
-

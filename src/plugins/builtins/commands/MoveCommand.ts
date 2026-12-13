@@ -1,6 +1,4 @@
-import { Drawing } from '../../domain/Drawing.js';
-import { EditCommand } from '../EditCommand.js';
-import { Arguments } from '../Arguments.js';
+import { type Drawing, EditCommand, type Arguments } from '../../../application/Public.js';
 
 export class MoveCommand extends EditCommand {
   constructor(private readonly args: Arguments) { super(); }
@@ -12,4 +10,3 @@ export class MoveCommand extends EditCommand {
     return `${shape.label} moved ${shape.positionSummary() ? `to ${shape.positionSummary()}` : `by (${dx},${dy})`}`;
   }
 }
-

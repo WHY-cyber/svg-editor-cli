@@ -1,5 +1,4 @@
-import type { Command } from '../Command.js';
-import { Arguments } from '../Arguments.js';
+import { type Command, type Arguments } from '../../../application/Public.js';
 
 export class HelpCommand implements Command {
   constructor(private readonly args: Arguments, private readonly usages: readonly string[], private readonly shapes: readonly string[]) {}

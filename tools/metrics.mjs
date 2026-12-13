@@ -9,7 +9,7 @@ const groups = ['内核','装配处','插件','VS Code','DSH'];
 const classify = file => file.startsWith('vscode-svg/') ? 3 : file.startsWith('dsh-') ? 4 :
   file.startsWith('src/plugins/') ? 2 : file.startsWith('src/host/') || file==='src/cli/Main.ts' ? 1 : 0;
 const roles = {
-  ShapeFactory:'按注册键创建和恢复图形',ShapeDefinition:'按参数表实例化叶子或组',ShapeProvider:'图形创建和读回契约',
+  AttributeDispatcher:'属性匹配、冲突和回退', ShapeFactory:'按注册键创建和恢复图形',ShapeDefinition:'按参数表实例化叶子或组',ShapeProvider:'图形创建和读回契约',
   Shape:'图形标识、样式和多态行为',Drawing:'文档、ID 唯一性和树结构操作',Value:'数值、文本和 ID 校验',
   Group:'容器与递归操作',GeometryShape:'封装几何字段与变换',Editor:'会话、保存点与 I/O 边界',
   Arguments:'校验参数个数与类型',Command:'命令调用接口',EditCommand:'在工作副本执行并保留快照',History:'历史栈和 I/O 屏障',
@@ -51,7 +51,7 @@ function scan(ref) {
   return {sums,rows};
 }
 const a=scan('final'), b=scan(target);
-const table=['# 重构指标','', '来源为 Git 中 final 与对照版本的生产 TypeScript 源码。`npm run metrics` 默认对照 p2，也可传入提交。LOC 计物理行，包含注释和空行。圈复杂度用 TypeScript AST 统计，有函数体的函数、方法和箭头函数各计 1，if、循环、case、catch、三元表达式、&&、||、?? 各加 1。统计的是全项目之和。测试、依赖、声明之外的构建产物与统计脚本不计。','',
+const table=['# 重构指标','', '来源为 Git 中 final 与对照版本的生产 TypeScript 源码。`npm run metrics` 默认对照 p2，也可传入提交。LOC 计物理行，包含注释和空行。圈复杂度用 TypeScript AST 统计，有函数体的函数、方法和箭头函数各计 1，if、循环、case、catch、三元表达式、&&、||、?? 各加 1。统计的是全项目之和。仅统计生产源码，测试、依赖、构建产物与统计脚本不计。','',
 '| 范围 | 文件数 前→后 | 行数 前→后 | 圈复杂度 前→后 | 增量 |','|---|---:|---:|---:|---:|'];
 [...groups,'CLI 合计'].forEach((g,i)=>{
   const delta=b.sums[i][2]-a.sums[i][2];
@@ -61,4 +61,4 @@ for(const [heading,version] of [['重构后',b],['final',a]])
   table.push('','## '+heading,'','| 文件 | 范围 | 职责 | 行数 | 圈复杂度 |','|---|---|---|---:|---:|',...version.rows);
 mkdirSync('docs/metrics',{recursive:true});
 writeFileSync('docs/metrics/README.md',table.join('\n')+'\n');
-console.log(table.slice(5,11).join('\n'));
+console.log(table.slice(6,12).join('\n'));

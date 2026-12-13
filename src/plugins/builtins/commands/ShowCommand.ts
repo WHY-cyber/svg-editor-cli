@@ -1,6 +1,4 @@
-import type { Command } from '../Command.js';
-import { Editor } from '../Editor.js';
-import { Arguments } from '../Arguments.js';
+import { type Command, type Editor, type Arguments } from '../../../application/Public.js';
 
 export class ShowCommand implements Command {
   constructor(private readonly args: Arguments) {}
@@ -9,4 +7,3 @@ export class ShowCommand implements Command {
     return [`${shape.label}  parent=${drawing.parentLabel(shape.id)}`, ...shape.details().map(line => `  ${line}`)];
   }
 }
-

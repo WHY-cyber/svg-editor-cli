@@ -1,7 +1,4 @@
-import { Drawing } from '../../domain/Drawing.js';
-import { EditCommand } from '../EditCommand.js';
-import { Arguments } from '../Arguments.js';
-import { ShapeFactory } from '../../domain/ShapeFactory.js';
+import { type Drawing, EditCommand, type Arguments, type ShapeFactory } from '../../../application/Public.js';
 
 export class CreateCommand extends EditCommand {
   constructor(private readonly args: Arguments, private readonly factory: ShapeFactory) { super(); }
@@ -18,4 +15,3 @@ export class CreateCommand extends EditCommand {
     return `${shape.creationSummary}${parent ? ` in g#${parent}` : ''}`;
   }
 }
-

@@ -38,7 +38,7 @@ export class Registry {
     } finally { closed = true; }
     const declared: string[] = [], actual: string[] = [];
     const claim = manifest.contributes ?? {};
-    let malformed = Object.keys(claim).some(k => !(categories as readonly string[]).includes(k));
+    let malformed = Array.isArray(claim) || typeof claim!=='object' || Object.keys(claim).some(k => !(categories as readonly string[]).includes(k));
     for (const group of categories) {
       const names = claim[group] ?? [];
       if (!Array.isArray(names) || names.some(k => typeof k !== 'string') || new Set(names).size !== names.length)

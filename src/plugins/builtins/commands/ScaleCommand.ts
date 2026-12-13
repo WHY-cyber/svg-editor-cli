@@ -1,6 +1,4 @@
-import { Drawing } from '../../domain/Drawing.js';
-import { EditCommand } from '../EditCommand.js';
-import { Arguments } from '../Arguments.js';
+import { type Drawing, EditCommand, type Arguments } from '../../../application/Public.js';
 
 export class ScaleCommand extends EditCommand {
   constructor(private readonly args: Arguments) { super(); }
@@ -10,4 +8,3 @@ export class ScaleCommand extends EditCommand {
     shape.scale(factor); return `${shape.label} scaled by ${factor}`;
   }
 }
-

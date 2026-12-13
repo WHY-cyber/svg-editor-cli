@@ -1,31 +1,24 @@
-import { HelpCommand } from '../../application/commands/HelpCommand.js';
-import { InitCommand } from '../../application/commands/InitCommand.js';
-import { ReadCommand } from '../../application/commands/ReadCommand.js';
-import { SaveCommand } from '../../application/commands/SaveCommand.js';
-import { CanvasCommand } from '../../application/commands/CanvasCommand.js';
-import { CreateCommand } from '../../application/commands/CreateCommand.js';
-import { DeleteCommand } from '../../application/commands/DeleteCommand.js';
-import { MoveCommand } from '../../application/commands/MoveCommand.js';
-import { ScaleCommand } from '../../application/commands/ScaleCommand.js';
-import { SetCommand } from '../../application/commands/SetCommand.js';
-import { GroupCommand } from '../../application/commands/GroupCommand.js';
-import { UngroupCommand } from '../../application/commands/UngroupCommand.js';
-import { AddToCommand } from '../../application/commands/AddToCommand.js';
-import { FrontCommand } from '../../application/commands/FrontCommand.js';
-import { BackCommand } from '../../application/commands/BackCommand.js';
-import { TreeCommand } from '../../application/commands/TreeCommand.js';
-import { ShowCommand } from '../../application/commands/ShowCommand.js';
-import { UndoCommand } from '../../application/commands/UndoCommand.js';
-import { RedoCommand } from '../../application/commands/RedoCommand.js';
-import { Circle } from '../../domain/Circle.js';
-import { Ellipse } from '../../domain/Ellipse.js';
-import { Group } from '../../domain/Group.js';
-import { Line } from '../../domain/Line.js';
-import { Rect } from '../../domain/Rect.js';
-import { ShapeDefinition } from '../../domain/ShapeDefinition.js';
-import { Text } from '../../domain/Text.js';
-import { TreeRenderer } from '../../application/TreeRenderer.js';
-import type { Plugin, PluginContext } from '../../application/Public.js';
+import { HelpCommand } from './commands/HelpCommand.js';
+import { InitCommand } from './commands/InitCommand.js';
+import { ReadCommand } from './commands/ReadCommand.js';
+import { SaveCommand } from './commands/SaveCommand.js';
+import { CanvasCommand } from './commands/CanvasCommand.js';
+import { CreateCommand } from './commands/CreateCommand.js';
+import { DeleteCommand } from './commands/DeleteCommand.js';
+import { MoveCommand } from './commands/MoveCommand.js';
+import { ScaleCommand } from './commands/ScaleCommand.js';
+import { SetCommand } from './commands/SetCommand.js';
+import { GroupCommand } from './commands/GroupCommand.js';
+import { UngroupCommand } from './commands/UngroupCommand.js';
+import { AddToCommand } from './commands/AddToCommand.js';
+import { FrontCommand } from './commands/FrontCommand.js';
+import { BackCommand } from './commands/BackCommand.js';
+import { TreeCommand } from './commands/TreeCommand.js';
+import { ShowCommand } from './commands/ShowCommand.js';
+import { UndoCommand } from './commands/UndoCommand.js';
+import { RedoCommand } from './commands/RedoCommand.js';
+import { AttributeDispatcher, Circle, Ellipse, Group, Line, Rect, ShapeDefinition, Text,
+  TreeRenderer, type Plugin, type PluginContext } from '../../application/Public.js';
 
 export class Builtins implements Plugin {
   activate(ctx: PluginContext): void {
@@ -43,7 +36,7 @@ export class Builtins implements Plugin {
     ctx.register('commands', 'delete', {usage:'delete <id>', create: args => new DeleteCommand(args)});
     ctx.register('commands', 'move', {usage:'move <id> <dx> <dy>', create: args => new MoveCommand(args)});
     ctx.register('commands', 'scale', {usage:'scale <id> <factor>', create: args => new ScaleCommand(args)});
-    ctx.register('commands', 'set', {usage:'set <id> <attr> <value>', create: (args, api) => new SetCommand(args, api.handlers)});
+    ctx.register('commands', 'set', {usage:'set <id> <attr> <value>', create: (args, api) => new SetCommand(args, new AttributeDispatcher(api.handlers))});
     ctx.register('commands', 'group', {usage:'group <newGid> <id1> <id2>...', create: args => new GroupCommand(args)});
     ctx.register('commands', 'ungroup', {usage:'ungroup <gid>', create: args => new UngroupCommand(args)});
     ctx.register('commands', 'addto', {usage:'addto <gid> <id>', create: args => new AddToCommand(args)});
