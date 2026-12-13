@@ -1,0 +1,24 @@
+【对照样例】
+[DSH] lab_check via ctx.tools.execute
+交付检查 1/8
+[已找到] README.md 有内容
+[待补] README 含三部分 GitHub 目录链接
+[待补] plugins.config.json 含有效模块条目
+[待补] doc/README.md 含至少三条不同编号的 ADR
+[待补] 重构前后两份 PlantUML
+[待补] 代码指标汇总
+[待补] 核心会话输入与预期输出
+[待补] VS Code 样例与宿主运行记录
+请另行核对组号、成员、链接权限、截图和测试结果。此工具只核查材料，不判分。
+【当前仓库】
+[DSH] lab_check via ctx.tools.execute
+交付检查 8/8
+[已找到] README.md 有内容
+[已找到] README 含三部分 GitHub 目录链接
+[已找到] plugins.config.json 含有效模块条目
+[已找到] doc/README.md 含至少三条不同编号的 ADR
+[已找到] 重构前后两份 PlantUML
+[已找到] 代码指标汇总
+[已找到] 核心会话输入与预期输出
+[已找到] VS Code 样例与宿主运行记录
+请另行核对组号、成员、链接权限、截图和测试结果。此工具只核查材料，不判分。

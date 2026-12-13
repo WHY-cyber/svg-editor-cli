@@ -17,7 +17,7 @@
 |---|---|---|---:|---:|
 | `dsh-lab-check/src/LabCheck.ts` | DSH | 检查交付文件与链接 | 41 | 23 |
 | `dsh-lab-check/src/LabTool.ts` | DSH | 在 DSH 注册只读自检工具 | 18 | 4 |
-| `dsh-lab-check/src/index.ts` | DSH | 注册 src 扩展 | 8 | 1 |
+| `dsh-lab-check/src/index.ts` | DSH | 接入 DSH 工具注册服务 | 8 | 1 |
 | `src/application/Arguments.ts` | 内核 | 校验参数个数与类型 | 16 | 8 |
 | `src/application/AttributeDispatcher.ts` | 内核 | 属性匹配、冲突和回退 | 23 | 9 |
 | `src/application/Command.ts` | 内核 | 命令调用接口 | 5 | 0 |

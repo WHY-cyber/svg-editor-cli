@@ -42,7 +42,7 @@ function scan(ref) {
     visit(tree);
     const loc=text.split('\n').length-Number(text.endsWith('\n'));
     const k=classify(file), name=basename(file,'.ts');
-    const role=roles[name] ?? (name==='index' ? '注册 '+file.split('/').at(-2)+' 扩展' :
+    const role=roles[name] ?? (name==='index' ? (file.startsWith('dsh-') ? '接入 DSH 工具注册服务' : '注册 '+file.split('/').at(-2)+' 扩展') :
       name.endsWith('Command') ? '执行 '+name.slice(0,-7).toLowerCase()+' 命令' : name+' 图形行为');
     sums[k][0]++; sums[k][1]+=loc; sums[k][2]+=cc;
     return '| `'+file+'` | '+groups[k]+' | '+role+' | '+loc+' | '+cc+' |';

@@ -1,0 +1,5 @@
+f193065  src/host/Catalog.ts  PASS
+c2b78b5  plugins.config.json  PASS
+final cli-1  PASS
+final flowchart  PASS
+box A/B  PASS  797 bytes
