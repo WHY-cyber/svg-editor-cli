@@ -1,0 +1,20 @@
+[DIR]  examples
+[FILE]  .note
+canvas 400x200 created
+(total 0, containers 0)
+g#stage created
+box#task created (g#task + rect#task-rect + text#task-label) in g#stage
+circle#stop created
+rect: 1  text: 1  circle: 1  (total 3, containers 2)
+svg (400x200) *
+├── g#stage *
+│   └── g#task (box) *
+│       ├── rect#task-rect  x=20 y=30 w=140 h=60  fill=#4a90d9 *
+│       └── text#task-label  (40,65) "编译" *
+└── circle#stop  cx=230 cy=60 r=12 *
+[DIR]  examples
+[FILE]  .note
+undone: circle#stop created
+rect: 1  text: 1  (total 2, containers 2)
+redone: circle#stop created
+rect: 1  text: 1  circle: 1  (total 3, containers 2)

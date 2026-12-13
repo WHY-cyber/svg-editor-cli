@@ -1,0 +1,13 @@
+dir
+init 400 200
+stats
+create g stage
+create box task 20 30 140 60 "编译" in stage
+create circle stop 230 60 12
+stats
+tree
+dir
+undo
+stats
+redo
+stats
