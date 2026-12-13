@@ -11,13 +11,17 @@
     "build": "tsc -p tsconfig.json",
     "cli": "npm run build --silent && node dist/cli/Main.js",
     "test": "npm run build && node --test test/*.test.mjs",
-    "check": "npm test"
+    "check": "npm test",
+    "build:svg": "tsc -p vscode-svg/tsconfig.json",
+    "test:svg": "npm run build:svg && node --test vscode-svg/outline.test.mjs"
   },
   "dependencies": {
     "@xmldom/xmldom": "0.9.12"
   },
   "devDependencies": {
     "@types/node": "26.6.6",
-    "typescript": "7.0.2"
+    "@types/vscode": "1.100.0",
+    "typescript": "7.0.2",
+    "typescript-ast": "npm:typescript@5.9.3"
   }
 }

@@ -1,0 +1,1 @@
+Only files with the .svg extension receive the badge.

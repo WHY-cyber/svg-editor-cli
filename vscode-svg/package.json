@@ -1,0 +1,8 @@
+{
+  "name":"svg-outline-lab", "displayName":"SVG Outline Lab","version":"1.0.0","publisher":"lab-svg",
+  "engines":{"vscode":"^1.100.0"}, "main":"./dist/extension.js",
+  "activationEvents":["onStartupFinished","onLanguage:svg","onLanguage:xml"],
+  "capabilities":{"untrustedWorkspaces":{"supported":true}},
+  "contributes":{"languages":[{"id":"svg","aliases":["SVG"],"extensions":[".svg"]}]},
+  "dependencies":{"@xmldom/xmldom":"0.9.12"}
+}
