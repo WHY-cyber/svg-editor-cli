@@ -29,9 +29,9 @@ ctx.register('decorators', 'bad-label', {prepare: 42, suffix: () => ''})
 2. 在 Registry 的通用注册校验里处理该可选方法。省略或为 undefined 时可用，提供函数时可用。数字、字符串、null 等错误值应在加载时拒绝整包。保留现有错误格式 `error: plugin failed to activate: …`，原因能定位到 `decorators/bad-label`。
 3. 验证 `ghost` 不可用、先前成功注册的标签仍生效、之后的新包仍可加载，且 `tree` 正常。分别覆盖有 prepare 和无 prepare 的合法标签。不要在渲染器里吞掉错误，也不要按具体插件名写判断。
 
-F 负责对照依赖图审查注册边界、复跑 A/B 两种装配和[两个 SVG 验收场景](svg-checks.md)。你们在同一份 PR 下交换结果。
+F 负责对照依赖图审查注册边界、复跑 A/B 两种装配和[两个 SVG 验收场景](svg-checks.md)。F 汇总两人的提交并在本组 PR 中记录结果。
 
-## 验收与交回
+## 自测与交接
 
 ```sh
 npm run build
@@ -42,6 +42,6 @@ git diff --cached --stat
 git commit -m "fix(host): validate decorator preparation during activation"
 ```
 
-合入 F 的回归测试、核对两项结果后，按[每组交回步骤](submission.md)复测、更新指标，向原仓库 `lab2` 提一份 PR。请在认领的 Issue 中贴上本组 PR 链接和自己的验证结果。公开材料不用填写姓名或学号。
+按[交接步骤第 1 步](submission.md)推送 `team/plugin-check`，把分支地址、提交号、自测结果和设计取舍发给 [F](F.md)。F 负责验收、汇总和提交 PR。若有问题，请在原分支修复并把新提交号发给 F。
 
 **答辩准备**　画出“暂存注册 → 校验 → 整包提交”三步。解释为什么一个坏标签会危及正常标签，以及为什么代码装配和配置装配都能受益。

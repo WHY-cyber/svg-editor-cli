@@ -1,21 +1,18 @@
 # Lab2 · 三个双人组认领页
 
-**六人一组交作业，内部两人负责一部分。** 六个岗位全部开放，组长和其他成员一样自由选择，每人认领一项。每对由一人汇总本组改动，组长最后统一验收三份 PR。
+**A 已认领，其他五岗请先看对应 Issue 的评论。** 每人选一岗。开发同学实现、自测、根据反馈修复。测试同学验收、汇总两人的提交，向原仓库 `lab2` 提交一份合并请求（PR）。
 
-## 先选岗位，再留言
-
-1. 看“任务书”了解工作量，再点“认领入口”查看评论。
-2. 没有人认领时留言 `我认领 A`，把 A 换成自己的岗位字母。以本组第一条未撤回的认领留言为准。认领后 Issue 仍会显示 Open，请以评论判断。公开留言不写姓名、学号。
-3. 和搭档确认谁负责实现、谁负责测试。两人互查，向原仓库的 **lab2** 合交一个 PR。把同一个 PR 链接贴回各自的 Issue。
-
-| 双人组 | 任务书 | 本人交付内容 | 认领入口 |
+| 双人组 | 开发岗 | 测试验收岗 | 谁负责汇总和提 PR |
 |---|---|---|---|
-| VS Code | [A · 大纲解析](A.md) | 修复合法注释与 CDATA 造成的大纲消失，汇总本组 PR | [留言认领 A](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/1) |
-| VS Code | [C · 大纲测试](C.md) | 验证源码跳转、复合图形层级和错误恢复，交给 A | [留言认领 C](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/2) |
-| SVG 编辑器 | [B · 插件注册](B.md) | 拒绝错误的 prepare，验证整包回滚，汇总本组 PR | [留言认领 B](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/3) |
-| SVG 编辑器 | [F · 架构与回归测试](F.md) | 复核调用路径，跑两个案例，任选一个写自动化测试，交给 B | [留言认领 F](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/6) |
-| DSH | [E · 工具实现](E.md) | 缺少截图时准确指出文件，汇总本组 PR | [留言认领 E](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/4) |
-| DSH | [D · 缺件测试](D.md) | 构造缺图、坏图、缺会话材料样例，交给 E | [留言认领 D](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/5) |
+| VS Code | [A · 大纲解析](A.md)（[已认领](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/1)） | [C · 大纲测试与实机定位](C.md)（[认领 C](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/2)） | C 接收 A 的代码 |
+| SVG 编辑器 | [B · 插件注册与回滚](B.md)（[认领 B](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/3)） | [F · 架构复核与回归测试](F.md)（[认领 F](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/6)） | F 接收 B 的代码 |
+| DSH | [E · 截图检查](E.md)（[认领 E](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/4)） | [D · 缺件测试与演示](D.md)（[认领 D](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/5)） | D 接收 E 的代码 |
+
+## 怎么参与
+
+1. 点岗位名称读任务书。A 已指派给仓库负责人。其余岗位点“认领”查看评论，无人认领时按自己的岗位留言，例如 `我认领 C`。以本组第一条未撤回的认领留言为准。Issue 保持 Open 直到工作完成，公开留言不写姓名、学号。
+2. 开发岗将分支地址、提交号和自测结果交给搭档。测试岗先在旧版上验证用例，再合入开发提交并复测。发现问题时，把操作、预期和实际结果发回开发岗。
+3. 验收通过后，测试岗提交本组 PR，附实测证据和一项设计取舍，并把链接贴回两人的 Issue。开发岗无需合并搭档的代码或另开 PR。
 
 [共同开发起点 237ddfa](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/tree/237ddfa6a495725fc69cf5c36c9aaadf8d96aaa3) · [交回代码步骤](submission.md) · [查看本组的合并请求](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/pulls) · [设计与架构报告](../README.md)
 
@@ -35,4 +32,6 @@
 
 ## 最后交什么
 
-每对交一份 PR、测试结果、一项设计取舍和一个可演示的例子。个人贡献以实际记录为准。组长统一复测并核对最终 `p2`，按课程通知提交一份含组号、成员和三个代码地址的 README，提前备好设计分析、实机证据和智能体协作记录。
+三份 PR 分别由 C、F、D 跟进至检查通过。有合并权限的成员审核后逐份合入 `lab2`。三位测试同学在同一个最终提交上各复验自己的部分，组内确认后由有权限的成员核对发布标签 `p2`。
+
+全组按课程通知交一份含组号、成员和三个代码地址的 README，提前备好设计分析、实机证据和智能体协作记录。每对准备一个可演示的例子，个人贡献按实际记录填写。

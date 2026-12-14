@@ -2,84 +2,109 @@
 
 [回任务页](README.md) · [原仓库](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli) · [GitHub 跨仓库 PR 操作图示](https://docs.github.com/zh/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork)
 
-PR 是请求将改动合回原仓库的申请。**A 汇总 C 的测试，B 汇总 F 的测试，E 汇总 D 的测试。** 三份 PR 都以 `lab2` 为目标。下面的命令接着各自任务书操作。建议先在小组里约定合并顺序，留给下一组同步指标的时间。
+**开发岗只做第 1 步。** 测试岗在自己的分支上汇总两人的提交、独立验收并发起合并请求（PR）。三组都以原仓库的 `lab2` 为目标。
 
-## 1　个人先提交到自己的副本
+| 模块 | 开发岗交出的分支 | 测试岗汇总并提 PR 的分支 | PR 关联任务 |
+|---|---|---|---|
+| VS Code | A · `team/svg-outline` | C · `team/svg-tests` | #1 和 #2 |
+| SVG 编辑器 | B · `team/plugin-check` | F · `team/svg-regression` | #3 和 #6 |
+| DSH | E · `team/dsh-evidence` | D · `team/dsh-tests` | #4 和 #5 |
 
-用本人账号在[原仓库](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli)点 Fork，已有副本可直接用。按任务书在自己分支上完成提交。下面的 YOUR_ID 换成自己的 GitHub 用户名。每个本地目录只需添加一次 mine。若已添加，可用 `git remote -v` 核对。
+## 1　按任务书完成个人提交
+
+在各自的任务分支完成改动、检查和提交。下面的 `origin` 是从任务书克隆的原仓库，`mine` 是自己的 Fork。先用 `git remote -v` 核对。
+
+**A** 作为仓库负责人，直接推送自己的开发分支。
+
+```sh
+git push -u origin team/svg-outline
+git rev-parse HEAD
+```
+
+**其他成员** 在[原仓库](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli)点 Fork，已有副本可以复用。把 YOUR_ID 换成自己的 GitHub 用户名。已配置 mine 时跳过第一行。
 
 ```sh
 git remote add mine https://github.com/YOUR_ID/svg-editor-cli.git
 git push -u mine HEAD
-git rev-parse --short HEAD
+git rev-parse HEAD
 ```
 
-C、F、D 把个人副本地址、任务分支、提交号发给各自搭档。收到反馈继续在原分支补改，重新推送并通知搭档。若两人已经在同一分支协作，确认双方提交都在分支里，直接进入第 3 步。
+A 给 C、B 给 F、E 给 D 各发一份交接信息。开发岗到此即可，收到问题后在原分支补改，重新推送并通知搭档。
 
-## 2　A、B、E 各自汇总搭档的测试
+> 仓库地址 / 分支 / 提交号
+> 改了什么，为什么这样改
+> 自测命令、实际结果、还需搭档验证的情况
 
-先检查个人工作区干净，确认提交号和文件范围，确认后再合并。只执行自己组的命令。保留搭档提交的原作者。
+## 2　C、F、D 合入开发提交
 
-**A 在 team/svg-outline 上操作**　把 PARTNER_ID 换成 C 的账号。
+先提交自己的测试，保留旧版运行结果。确认 `git status --short` 没有输出。只执行自己组的命令，先取回搭档的分支。
+
+**C 在 team/svg-tests 上操作**，直接从原仓库取 A 的提交。
 
 ```sh
-git fetch https://github.com/PARTNER_ID/svg-editor-cli.git team/svg-tests
-git log -1 --oneline FETCH_HEAD
+git fetch origin team/svg-outline
+```
+
+**F 在 team/svg-regression 上操作**，把 PARTNER_ID 换成 B 的账号。
+
+```sh
+git fetch https://github.com/PARTNER_ID/svg-editor-cli.git team/plugin-check
+```
+
+**D 在 team/dsh-tests 上操作**，把 PARTNER_ID 换成 E 的账号。
+
+```sh
+git fetch https://github.com/PARTNER_ID/svg-editor-cli.git team/dsh-evidence
+```
+
+三人分别在自己的目录核对分支、搭档的提交号和文件范围。此时不要执行其他 fetch，以免覆盖 FETCH_HEAD。
+
+```sh
+git branch --show-current
+git rev-parse FETCH_HEAD
 git diff --stat 237ddfa FETCH_HEAD
-git merge --no-ff --no-edit FETCH_HEAD
-npm run test:svg
 ```
 
-**B 在 team/plugin-check 上操作**　把 PARTNER_ID 换成 F 的账号。
+核对无误后，保留双方原提交，再同步目标分支。
 
 ```sh
-git fetch https://github.com/PARTNER_ID/svg-editor-cli.git team/svg-regression
-git log -1 --oneline FETCH_HEAD
-git diff --stat 237ddfa FETCH_HEAD
 git merge --no-ff --no-edit FETCH_HEAD
-npm test
-```
-
-**E 在 team/dsh-evidence 上操作**　把 PARTNER_ID 换成 D 的账号。
-
-```sh
-git fetch https://github.com/PARTNER_ID/svg-editor-cli.git team/dsh-tests
-git log -1 --oneline FETCH_HEAD
-git diff --stat 237ddfa FETCH_HEAD
-git merge --no-ff --no-edit FETCH_HEAD
-npm run test:dsh
-```
-
-## 3　A、B、E 复测各自组的成果
-
-在各自汇总分支中，先将双方改动提交完整，再同步最新 lab2。此处 origin 指原仓库。不要把本地 main 合进来。
-
-```sh
 git fetch origin lab2
 git merge --no-edit origin/lab2
+```
+
+## 3　测试岗独立验收
+
+| 验收人 | 合并后运行 | 还要实际检查 |
+|---|---|---|
+| [C](C.md) | `npm run test:svg` | 在 [VS Code 开发宿主](../../vscode-svg/README.md)核对文件标记、层级、点击定位、错误恢复，验证含示例声明的注释和 CDATA |
+| [F](F.md) | `npm test` | 复核无效插件回滚、两种装配及[两个编辑场景](svg-checks.md) |
+| [D](D.md) | `npm run test:dsh` 和 `npm run demo:dsh` | 核对缺件提示与真实 DSH 输出，未安装时标明待验并安排补验 |
+
+失败时把输入、复现步骤、预期和实际结果发给开发岗。收到新提交后重复第 2 步和验收。实机未验证的项目保留待验状态。通过后提交需要保留的证据，再做全量检查。
+
+```sh
 npm test
 npm run audit:history
 node tools/metrics.mjs HEAD
 git diff -- docs/metrics/README.md
 ```
 
-检查通过后，如统计表有差异，执行下面两行。用 HEAD 生成当前代码的指标，直接运行 npm run metrics 默认读取仍未更新的 p2。
+统计脚本从 Git 已提交的源码生成指标。直接运行 `npm run metrics` 默认读取旧标签 `p2`。如上一步有指标差异，核对后执行以下命令。
 
 ```sh
 git add docs/metrics/README.md
 git commit -m "docs: refresh metrics for the reviewed changes"
 ```
 
-若合并冲突，先停下核对冲突文件，不要覆盖同学的源码。仅统计表冲突时，可用 `node tools/metrics.mjs HEAD` 生成临时表并暂存它，完成合并提交后，再运行上述复测及指标命令，以合并后的 HEAD 为准。不要手填指标。
+## 4　测试岗提交并跟进本组 PR
 
-## 4　只开一份合并请求
+执行 `git push mine HEAD`。到[原仓库比较页](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/compare)，点 **compare across forks**，左侧选原仓库 **lab2**，右侧选自己的副本和本组测试分支。检查 Files changed，确认无个人资料后创建 PR。后续补改继续推送同一分支。
 
-执行 `git push mine HEAD`。到[原仓库比较页](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/compare)，点 **compare across forks**，左侧选原仓库 **lab2**，右侧选自己的副本和本组汇总分支。检查 Files changed，确认无个人资料后创建 PR。后续补改继续推同一分支。
+在说明里引用本组两个 Issue，列出两人的实际分工、设计取舍、验收的提交号、改动前后结果、演示步骤及待验项。用过智能体的，说明如何检查建议。测试岗把 PR 链接和验收结论贴回本组两个 Issue。
 
-| 谁开 PR | 汇总分支 | 在 PR 说明里引用 |
-|---|---|---|
-| A | `team/svg-outline` | #1 和 #2 |
-| B | `team/plugin-check` | #3 和 #6 |
-| E | `team/dsh-evidence` | #4 和 #5 |
+## 5　有权限的成员审核并合入 lab2
 
-在说明里列出两人的实际分工、改动前后、测试结果、未验证的部分、演示步骤和设计取舍。使用智能体时附上如何检查建议。每人回自己的认领页贴上 PR 链接。由组长统一审核合并，成员不改 `main`、`final` 或 `p2`。
+逐份合入，保留双方提交记录。前一组 PR 合入后，下一组测试岗先同步最新 `origin/lab2`，重跑第 3 步并推送更新。若冲突仅涉及指标表，可用 `node tools/metrics.mjs HEAD` 生成临时表并暂存，完成合并提交，再用合并后的 HEAD 重新生成并核对。源码冲突请与对应开发岗一起核对。
+
+三组都合入后，C、F、D 在同一个最终提交上各自复验，记录结论。课程发布另行统一处理，个人任务和组内 PR 都不改 `main`、`final` 或 `p2`。

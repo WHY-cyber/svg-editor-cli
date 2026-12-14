@@ -2,7 +2,7 @@
 
 **[留言认领 F](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/6)**　·　搭档 [B · 插件注册](B.md)　·　[全部岗位](README.md)
 
-你负责验证修改前后的编辑器行为，B 负责注册校验和汇总本组 PR。最终收齐三组材料的工作由组长统筹，F 岗可由任一成员认领。
+B 负责实现注册校验和对应单元测试。你负责独立验收、汇总两人的提交并提交本组 PR。
 
 ## 从共同版本开始
 
@@ -27,7 +27,7 @@ npm run build
 | 复合图形读回 | `test/box-roundtrip.test.mjs` | 无插件编辑后仍能恢复成 box，错误读入不改变当前文档和重做记录 |
 | 图层调序 | `test/order-history.test.mjs` | 调序改变统计顺序和祖先星号，stats 和 dir 不占撤销栈，默认装配和配置装配结果一致 |
 
-## 验收与交回
+## 测试、验收与汇总
 
 只运行所选案例的一组命令。测试通过后检查暂存内容，再提交。
 
@@ -45,7 +45,7 @@ node --test test/order-history.test.mjs test/labels.test.mjs test/stats.test.mjs
 git add test/order-history.test.mjs
 ```
 
-**两种选择都要完成**
+**选好其中一个场景后，执行以下命令**
 
 ```sh
 npm test
@@ -53,6 +53,6 @@ git diff --cached --stat
 git commit -m "test(svg): cover editor state and history regression"
 ```
 
-按[交回步骤](submission.md)推到自己的副本，将分支 `team/svg-regression`、提交号、两项实测结果和架构判断发给 B。B 汇总后，回到本岗位 Issue 贴上本组 PR 链接。
+按[汇总步骤](submission.md)在自己的 `team/svg-regression` 上合入 [B](B.md) 的开发提交，核对注册和回滚，复跑两项验收场景并记录架构判断。发现问题请 B 在原分支补改，复测通过后由你提交本组唯一一份 PR，附上验收结果并把链接贴回两人的 Issue。
 
 **答辩准备**　选一组操作前后的输出说明你验证了什么。指出一种测试可能遗漏的情况，并说明把校验放在注册时的收益与代价。

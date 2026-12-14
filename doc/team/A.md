@@ -1,6 +1,6 @@
 # A · VS Code · 大纲解析
 
-**[留言认领 A](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/1)**　·　搭档 [C · 大纲测试与定位](C.md)　·　[全部岗位](README.md)
+**[A 已认领 · 查看任务](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli/issues/1)**　·　搭档 [C · 大纲测试与定位](C.md)　·　[全部岗位](README.md)
 
 在 `vscode-svg/src/Outline.ts` 调整声明识别，避免注释和 CDATA 中的示例文字让正常 SVG 大纲消失。
 
@@ -29,12 +29,12 @@ npm ci
 <svg><text><![CDATA[<!ENTITY demo>]]></text></svg>
 ```
 
-1. 和 C 一起用回归用例定位问题，你负责调整 Outline 的判断。首例应只显示 `svg → g#flow`，次例应为 `svg → text`。
+1. 用上面两例定位问题，调整 Outline 的判断。首例应只显示 `svg → g#flow`，次例应为 `svg → text`。
 2. 保持真实 DTD 和自定义实体声明不受支持。输入 `<!DOCTYPE svg><svg/>` 或残缺 XML 仍返回空数组。随后输入合法 XML 应立即恢复。
-3. 请 C 用多行注释、中文和 CRLF 的例子断言 `source.slice(g.start, g.end)` 等于原始元素。注意只在识别声明时跳过无关内容，坐标仍以原文为准。
-4. 可在 VS Code 开发宿主把示例注释临时插到 `example.svg` 里，点击大纲确认行号，撤销编辑。不要提交改乱的原示例。
+3. 保留原文偏移。C 会用多行注释、中文和 CRLF 的例子断言 `source.slice(g.start, g.end)` 等于原始元素。只在识别声明时跳过无关内容。
+4. C 负责在 VS Code 开发宿主验收文件标记、大纲层级、点击跳转和错误恢复。你根据 C 的复现步骤修复问题。
 
-## 验收与交回
+## 自测与交接
 
 ```sh
 npm run test:svg
@@ -44,6 +44,6 @@ git diff --cached --stat
 git commit -m "fix(vscode): preserve outline for XML examples in comments and CDATA"
 ```
 
-合入 C 的测试提交，按[每组交回步骤](submission.md)复测、更新指标，向原仓库 `lab2` 提一份 PR。请在认领的 Issue 中贴上本组 PR 链接和自己的验证结果。公开材料不用填写姓名或学号。
+按[交接步骤第 1 步](submission.md)推送 `team/svg-outline`，把分支地址、提交号、自测结果和设计取舍发给 [C](C.md)。C 负责验收、汇总和提交 PR。若有问题，请在原分支修复并把新提交号发给 C。
 
 **答辩准备**　现场展示改动前后的层级。解释为什么图形编辑器可以补 ID，而大纲需要忠实保留原文和位置。再指出 SvgSymbols 如何把解析结果适配到 VS Code。
