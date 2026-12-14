@@ -2,7 +2,7 @@
 
 [回任务页](README.md) · [原仓库](https://github.com/jackiedu1184800934-dotcom/svg-editor-cli) · [GitHub 跨仓库 PR 操作图示](https://docs.github.com/zh/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork)
 
-PR 是请求将改动合回原仓库的申请。**A 汇总 C 的测试，B 与组长配合，E 汇总 D 的测试。** 三份 PR 都以 `lab2` 为目标。下面的命令接着各自任务书操作。建议先在小组里约定合并顺序，留给下一组同步指标的时间。
+PR 是请求将改动合回原仓库的申请。**A 汇总 C 的测试，B 汇总 F 的测试，E 汇总 D 的测试。** 三份 PR 都以 `lab2` 为目标。下面的命令接着各自任务书操作。建议先在小组里约定合并顺序，留给下一组同步指标的时间。
 
 ## 1　个人先提交到自己的副本
 
@@ -14,11 +14,11 @@ git push -u mine HEAD
 git rev-parse --short HEAD
 ```
 
-C、D 把个人副本地址、任务分支、提交号发给各自搭档。收到反馈继续在原分支补改，重新推送并通知搭档。若两人已经在同一分支协作，确认双方提交都在分支里，直接进入第 3 步。
+C、F、D 把个人副本地址、任务分支、提交号发给各自搭档。收到反馈继续在原分支补改，重新推送并通知搭档。若两人已经在同一分支协作，确认双方提交都在分支里，直接进入第 3 步。
 
-## 2　A 和 E 各自汇总搭档的测试
+## 2　A、B、E 各自汇总搭档的测试
 
-先检查个人工作区干净，确认提交号和文件范围，确认后再合并。只执行自己组的命令。保留搭档提交的原作者。B 直接进入第 3 步。
+先检查个人工作区干净，确认提交号和文件范围，确认后再合并。只执行自己组的命令。保留搭档提交的原作者。
 
 **A 在 team/svg-outline 上操作**　把 PARTNER_ID 换成 C 的账号。
 
@@ -28,6 +28,16 @@ git log -1 --oneline FETCH_HEAD
 git diff --stat 237ddfa FETCH_HEAD
 git merge --no-ff --no-edit FETCH_HEAD
 npm run test:svg
+```
+
+**B 在 team/plugin-check 上操作**　把 PARTNER_ID 换成 F 的账号。
+
+```sh
+git fetch https://github.com/PARTNER_ID/svg-editor-cli.git team/svg-regression
+git log -1 --oneline FETCH_HEAD
+git diff --stat 237ddfa FETCH_HEAD
+git merge --no-ff --no-edit FETCH_HEAD
+npm test
 ```
 
 **E 在 team/dsh-evidence 上操作**　把 PARTNER_ID 换成 D 的账号。
@@ -69,7 +79,7 @@ git commit -m "docs: refresh metrics for the reviewed changes"
 | 谁开 PR | 汇总分支 | 在 PR 说明里引用 |
 |---|---|---|
 | A | `team/svg-outline` | #1 和 #2 |
-| B | `team/plugin-check` | #3 |
+| B | `team/plugin-check` | #3 和 #6 |
 | E | `team/dsh-evidence` | #4 和 #5 |
 
 在说明里列出两人的实际分工、改动前后、测试结果、未验证的部分、演示步骤和设计取舍。使用智能体时附上如何检查建议。每人回自己的认领页贴上 PR 链接。由组长统一审核合并，成员不改 `main`、`final` 或 `p2`。
